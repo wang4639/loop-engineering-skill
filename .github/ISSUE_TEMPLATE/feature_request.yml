@@ -1,0 +1,25 @@
+name: Feature request
+description: Propose a focused improvement to the Loop protocol or template.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: What observable user outcome should become possible?
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current limitation
+      description: Why can the existing workflow not produce that outcome safely?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Proposed acceptance check
+      description: How could the improvement be verified deterministically?

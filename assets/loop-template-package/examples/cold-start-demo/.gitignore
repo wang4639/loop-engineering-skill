@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+logs/
+artifacts/
+交付版/
+.DS_Store
+Thumbs.db

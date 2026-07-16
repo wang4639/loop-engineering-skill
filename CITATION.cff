@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use Loop Engineering, please cite the original project and author."
+title: "Loop Engineering Skill"
+type: software
+authors:
+  - name: "wang"
+    alias: "wang4639"
+    website: "https://github.com/wang4639"
+version: "1.0.0"
+repository-code: "https://github.com/wang4639/loop-engineering-skill"
+url: "https://github.com/wang4639/loop-engineering-skill"
+license: "Apache-2.0"
+keywords:
+  - codex
+  - codex-skill
+  - agent-loop
+  - ai-agents
+  - powershell

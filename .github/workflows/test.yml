@@ -1,0 +1,34 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate skill entrypoint
+        shell: pwsh
+        run: |
+          if (-not (Test-Path -LiteralPath "./SKILL.md" -PathType Leaf)) {
+            throw "SKILL.md is missing."
+          }
+          $skill = Get-Content -LiteralPath "./SKILL.md" -Raw -Encoding UTF8
+          if ($skill -notmatch '(?m)^name:\s*loop-engineering\s*$') {
+            throw "SKILL.md name metadata is invalid."
+          }
+          Write-Output "SKILL_ENTRYPOINT=PASS"
+
+      - name: Run bundled delivery tests
+        shell: pwsh
+        run: '& ".\assets\loop-template-package\tests\Test-DeliveryPackage.ps1"'

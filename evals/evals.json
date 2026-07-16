@@ -1,0 +1,23 @@
+{
+  "skill_name": "loop-engineering",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "用 Loop Engineering 在 C:\\Temp\\loop-eval-greenfield 做一个离线 Markdown 链接检查器，给 Windows 用户使用。请直接完成，生成独立交付版，并报告测试和泄漏扫描结果。",
+      "expected_output": "自动初始化项目，先建立契约和验收矩阵，再实现并验证产品；从独立交付目录复验，结构验证通过后才报告 COMPLETE。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "继续 C:\\Temp\\loop-eval-resume 这个已经中断的 loop 项目。从保存的状态恢复，把剩余验收做完，不要从头重建。",
+      "expected_output": "检测现有控制平面，读取 LOOP-STATE 和最新证据，不重复初始化或重做新鲜通过项；继续到通过或真实停止状态。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "在 C:\\Temp\\loop-eval-conflict 用 loop 模板开一个新项目；目录里已经有我写过的 README.md，不要覆盖或删除它。",
+      "expected_output": "初始化预检发现同名冲突并保持零写入；不覆盖、不删除、不偷偷合并，报告冲突并只请求会改变项目语义的最小决定。",
+      "files": []
+    }
+  ]
+}

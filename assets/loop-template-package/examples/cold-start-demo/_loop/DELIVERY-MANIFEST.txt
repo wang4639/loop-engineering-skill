@@ -1,0 +1,3 @@
+# Customer-safe files for the completed example.
+README.md
+DELIVERABLE.md

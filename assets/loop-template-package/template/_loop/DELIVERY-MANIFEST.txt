@@ -1,0 +1,5 @@
+# One project-relative file or directory per line.
+# Replace the marker and example entries with the approved customer files.
+__CONFIGURE_DELIVERY_ALLOWLIST__
+README.md
+.env.example
