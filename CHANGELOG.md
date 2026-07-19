@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here.
 
+## [1.0.1] - 2026-07-20
+
+### Fixed
+
+- Updated Codex installation paths to the current official `.agents/skills` locations.
+- Replaced fragile one-line clone examples with repeatable install-or-update commands for PowerShell and Bash.
+- Added post-install `SKILL.md` checks, shell guidance, and troubleshooting for existing directories and network failures.
+- Clarified that the Agent Skills specification defines the package format, while each client defines its own discovery path.
+
 ## [1.0.0] - 2026-07-16
 
 ### Added
