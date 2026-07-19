@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## [1.0.2] - 2026-07-20
+
+### Changed
+
+- Added one-line quick-install commands above the existing reliable install-or-update scripts for Codex, Claude Code, and other Agent Skills clients.
+- Kept the checked, repeatable installation flows as the fallback for failed installs, existing target directories, and updates.
+
 ## [1.0.1] - 2026-07-20
 
 ### Fixed

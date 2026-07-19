@@ -10,6 +10,10 @@ $readme = Get-Content -LiteralPath $readmePath -Raw -Encoding UTF8
 $canonicalRepository = "https://github.com/wang4639/loop-engineering-skill.git"
 
 $requiredSnippets = @(
+    'git clone https://github.com/wang4639/loop-engineering-skill.git "$env:USERPROFILE\.agents\skills\loop-engineering"',
+    'git clone https://github.com/wang4639/loop-engineering-skill.git "$env:USERPROFILE\.claude\skills\loop-engineering"',
+    'git clone https://github.com/wang4639/loop-engineering-skill.git "$HOME/.agents/skills/loop-engineering"',
+    'git clone https://github.com/wang4639/loop-engineering-skill.git "$HOME/.claude/skills/loop-engineering"',
     '$skillsRoot = Join-Path $env:USERPROFILE ".agents\skills"',
     '$skillsRoot = Join-Path $env:USERPROFILE ".claude\skills"',
     'New-Item -ItemType Directory -Force -Path $skillsRoot',
@@ -29,7 +33,6 @@ foreach ($snippet in $requiredSnippets) {
 
 $obsoleteCommands = @(
     'git clone https://github.com/wang4639/loop-engineering-skill.git "$env:USERPROFILE\.codex\skills\loop-engineering"',
-    'git clone https://github.com/wang4639/loop-engineering-skill.git "$env:USERPROFILE\.claude\skills\loop-engineering"',
     'git clone https://github.com/wang4639/loop-engineering-skill.git "<skills-root>\loop-engineering"'
 )
 
@@ -41,6 +44,11 @@ foreach ($command in $obsoleteCommands) {
 
 if (-not $readme.Contains($canonicalRepository)) {
     throw "README installation regression: canonical repository URL is missing."
+}
+
+$levelFourHeadings = [regex]::Matches($readme, "(?m)^####\s+")
+if ($levelFourHeadings.Count -lt 6) {
+    throw "README installation regression: quick and reliable installation subsections are missing."
 }
 
 Write-Output "INSTALL_DOCUMENTATION=PASS"
