@@ -30,7 +30,25 @@ Loop Engineering 是一套面向 Codex 等本地编码 Agent 的受控建造协�
 
 根据 [Codex 官方文档](https://learn.chatgpt.com/docs/build-skills#where-to-save-skills)，当前个人级 Skills 目录是 `~/.agents/skills`，项目级目录是项目中的 `.agents/skills`。
 
-Windows PowerShell（首次安装和以后更新都可重复运行）：
+#### 快速安装
+
+Windows PowerShell：
+
+```powershell
+git clone https://github.com/wang4639/loop-engineering-skill.git "$env:USERPROFILE\.agents\skills\loop-engineering"
+```
+
+macOS/Linux：
+
+```bash
+git clone https://github.com/wang4639/loop-engineering-skill.git "$HOME/.agents/skills/loop-engineering"
+```
+
+首次安装优先使用上面的单行命令。如果安装失败、目标目录已经存在，或需要更新现有 Skill，请使用下面的可靠方案。
+
+#### 可靠安装或更新
+
+Windows PowerShell：
 
 ```powershell
 $repo = "https://github.com/wang4639/loop-engineering-skill.git"
@@ -88,7 +106,25 @@ $skillsRoot = Join-Path (Get-Location) ".agents\skills"
 
 Claude Code 支持个人级和项目级 Skills，其 [官方目录](https://code.claude.com/docs/en/slash-commands#where-skills-live) 分别是 `~/.claude/skills` 和项目中的 `.claude/skills`。
 
-Windows PowerShell（首次安装和以后更新都可重复运行）：
+#### 快速安装
+
+Windows PowerShell：
+
+```powershell
+git clone https://github.com/wang4639/loop-engineering-skill.git "$env:USERPROFILE\.claude\skills\loop-engineering"
+```
+
+macOS/Linux：
+
+```bash
+git clone https://github.com/wang4639/loop-engineering-skill.git "$HOME/.claude/skills/loop-engineering"
+```
+
+首次安装优先使用上面的单行命令。如果安装失败、目标目录已经存在，或需要更新现有 Skill，请使用下面的可靠方案。
+
+#### 可靠安装或更新
+
+Windows PowerShell：
 
 ```powershell
 $repo = "https://github.com/wang4639/loop-engineering-skill.git"
@@ -158,7 +194,25 @@ skills_root=".claude/skills"
 
 Agent Skills 规范定义的是目录格式，不统一规定每个客户端的自动发现路径。先从客户端文档查到真实路径，再替换下面的示例值；不要把字面量 `<skills-root>` 复制到命令中。
 
-Windows PowerShell 模板：
+#### 快速安装模板
+
+Windows PowerShell：
+
+```powershell
+git clone https://github.com/wang4639/loop-engineering-skill.git (Join-Path (Read-Host "请输入 Skills 根目录") "loop-engineering")
+```
+
+macOS/Linux：
+
+```bash
+read -rp "请输入 Skills 根目录: " skills_root && git clone https://github.com/wang4639/loop-engineering-skill.git "$skills_root/loop-engineering"
+```
+
+如果单行命令安装失败、目标目录已经存在，或需要更新，请使用下面带检查的可靠方案。
+
+#### 可靠安装或更新模板
+
+Windows PowerShell：
 
 ```powershell
 $repo = "https://github.com/wang4639/loop-engineering-skill.git"
@@ -183,7 +237,7 @@ if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath (Join-Path $skillDir "S
 "安装成功：$skillDir"
 ```
 
-macOS/Linux 模板：
+macOS/Linux：
 
 ```bash
 (
