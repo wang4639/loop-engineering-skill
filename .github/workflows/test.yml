@@ -29,6 +29,10 @@ jobs:
           }
           Write-Output "SKILL_ENTRYPOINT=PASS"
 
+      - name: Validate installation documentation
+        shell: pwsh
+        run: '& ".\tests\Test-InstallDocumentation.ps1"'
+
       - name: Run bundled delivery tests
         shell: pwsh
         run: '& ".\assets\loop-template-package\tests\Test-DeliveryPackage.ps1"'

@@ -24,69 +24,210 @@ Loop Engineering 是一套面向 Codex 等本地编码 Agent 的受控建造协�
 
 本仓库是一个完整的 [Agent Skills](https://agentskills.io/) 目录。安装时请保留整个仓库，不要只复制 `SKILL.md`；内置模板、验证脚本和参考资料都由相对路径加载。
 
+> 请在系统终端中运行下面的命令，不要把 PowerShell 命令直接发到 Codex 或 Claude Code 的聊天输入框。Windows 请打开 PowerShell；macOS/Linux 请打开 Bash、Zsh 等终端。
+
 ### Codex
 
-个人级安装后，可在所有 Codex 项目中使用：
+根据 [Codex 官方文档](https://learn.chatgpt.com/docs/build-skills#where-to-save-skills)，当前个人级 Skills 目录是 `~/.agents/skills`，项目级目录是项目中的 `.agents/skills`。
+
+Windows PowerShell（首次安装和以后更新都可重复运行）：
 
 ```powershell
-git clone https://github.com/wang4639/loop-engineering-skill.git "$env:USERPROFILE\.codex\skills\loop-engineering"
+$repo = "https://github.com/wang4639/loop-engineering-skill.git"
+$skillsRoot = Join-Path $env:USERPROFILE ".agents\skills"
+$skillDir = Join-Path $skillsRoot "loop-engineering"
+New-Item -ItemType Directory -Force -Path $skillsRoot | Out-Null
+
+if (Test-Path -LiteralPath (Join-Path $skillDir ".git")) {
+    git -C $skillDir pull --ff-only
+} elseif (Test-Path -LiteralPath $skillDir) {
+    throw "目标目录已存在但不是 Git 仓库：$skillDir"
+} else {
+    git clone $repo $skillDir
+}
+
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath (Join-Path $skillDir "SKILL.md") -PathType Leaf)) {
+    throw "安装失败：没有在 $skillDir 找到有效的 SKILL.md"
+}
+"安装成功：$skillDir"
 ```
 
-重启 Codex Desktop 或重新启动 Codex CLI 会话，使新 skill 被重新发现。
+macOS/Linux：
+
+```bash
+(
+  set -e
+  repo="https://github.com/wang4639/loop-engineering-skill.git"
+  skills_root="$HOME/.agents/skills"
+  skill_dir="$skills_root/loop-engineering"
+  mkdir -p "$skills_root"
+
+  if [ -d "$skill_dir/.git" ]; then
+    git -C "$skill_dir" pull --ff-only
+  elif [ -e "$skill_dir" ]; then
+    echo "目标目录已存在但不是 Git 仓库：$skill_dir" >&2
+    false
+  else
+    git clone "$repo" "$skill_dir"
+  fi
+
+  test -f "$skill_dir/SKILL.md"
+  echo "安装成功：$skill_dir"
+)
+```
+
+只想让某个 Codex 项目使用时，把上面 Windows 命令的 `$skillsRoot` 改为：
+
+```powershell
+$skillsRoot = Join-Path (Get-Location) ".agents\skills"
+```
+
+安装后在 Codex 中运行 `/skills` 或输入 `$` 查找 `loop-engineering`。Codex 通常会自动发现新增 Skill；若未出现，请重启 Codex Desktop、CLI 或 IDE 会话。
 
 ### Claude Code
 
-Claude Code 支持个人级和项目级 Skills。个人级安装适用于本机所有项目：
+Claude Code 支持个人级和项目级 Skills，其 [官方目录](https://code.claude.com/docs/en/slash-commands#where-skills-live) 分别是 `~/.claude/skills` 和项目中的 `.claude/skills`。
+
+Windows PowerShell（首次安装和以后更新都可重复运行）：
 
 ```powershell
-git clone https://github.com/wang4639/loop-engineering-skill.git "$env:USERPROFILE\.claude\skills\loop-engineering"
+$repo = "https://github.com/wang4639/loop-engineering-skill.git"
+$skillsRoot = Join-Path $env:USERPROFILE ".claude\skills"
+$skillDir = Join-Path $skillsRoot "loop-engineering"
+New-Item -ItemType Directory -Force -Path $skillsRoot | Out-Null
+
+if (Test-Path -LiteralPath (Join-Path $skillDir ".git")) {
+    git -C $skillDir pull --ff-only
+} elseif (Test-Path -LiteralPath $skillDir) {
+    throw "目标目录已存在但不是 Git 仓库：$skillDir"
+} else {
+    git clone $repo $skillDir
+}
+
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath (Join-Path $skillDir "SKILL.md") -PathType Leaf)) {
+    throw "安装失败：没有在 $skillDir 找到有效的 SKILL.md"
+}
+"安装成功：$skillDir"
 ```
 
-只想让某个项目使用时，在该项目根目录运行：
-
-```powershell
-git clone https://github.com/wang4639/loop-engineering-skill.git ".claude\skills\loop-engineering"
-```
-
-在 macOS 或 Linux 上，将个人级目标路径写成：
+macOS/Linux：
 
 ```bash
-git clone https://github.com/wang4639/loop-engineering-skill.git "$HOME/.claude/skills/loop-engineering"
+(
+  set -e
+  repo="https://github.com/wang4639/loop-engineering-skill.git"
+  skills_root="$HOME/.claude/skills"
+  skill_dir="$skills_root/loop-engineering"
+  mkdir -p "$skills_root"
+
+  if [ -d "$skill_dir/.git" ]; then
+    git -C "$skill_dir" pull --ff-only
+  elif [ -e "$skill_dir" ]; then
+    echo "目标目录已存在但不是 Git 仓库：$skill_dir" >&2
+    false
+  else
+    git clone "$repo" "$skill_dir"
+  fi
+
+  test -f "$skill_dir/SKILL.md"
+  echo "安装成功：$skill_dir"
+)
 ```
 
-Claude Code 通常会自动发现新增 Skill；如果会话启动时还不存在顶层 `skills` 目录，请重新启动一次 Claude Code。之后既可以让 Claude 根据任务自动调用，也可以输入 `/loop-engineering` 明确调用。
+只想让某个项目使用时，先进入项目根目录，再把上面 Windows 命令的 `$skillsRoot` 改为：
+
+```powershell
+$skillsRoot = Join-Path (Get-Location) ".claude\skills"
+```
+
+macOS/Linux 则把 `skills_root` 改为：
+
+```bash
+skills_root=".claude/skills"
+```
+
+安装后可在 Claude Code 中询问 `What skills are available?`，或输入 `/loop-engineering` 验证。Claude Code 会监控现有 Skills 目录；如果会话启动时顶层 `skills` 目录还不存在，请重启一次 Claude Code。
 
 ### 其他 Agent：通用安装
 
-对于遵循 Agent Skills 开放格式的客户端，把完整仓库克隆到该客户端文档规定的个人级或项目级 Skills 根目录：
+对于遵循 [Agent Skills 开放格式](https://agentskills.io/specification)的客户端，把完整仓库克隆到该客户端文档规定的个人级或项目级 Skills 根目录：
 
 ```text
 <skills-root>/loop-engineering/SKILL.md
 ```
 
-通用命令模板：
+Agent Skills 规范定义的是目录格式，不统一规定每个客户端的自动发现路径。先从客户端文档查到真实路径，再替换下面的示例值；不要把字面量 `<skills-root>` 复制到命令中。
+
+Windows PowerShell 模板：
 
 ```powershell
-git clone https://github.com/wang4639/loop-engineering-skill.git "<skills-root>\loop-engineering"
+$repo = "https://github.com/wang4639/loop-engineering-skill.git"
+$skillsRoot = Read-Host "请输入客户端文档规定的 Skills 根目录"
+if ([string]::IsNullOrWhiteSpace($skillsRoot)) {
+    throw "Skills 根目录不能为空"
+}
+$skillDir = Join-Path $skillsRoot "loop-engineering"
+New-Item -ItemType Directory -Force -Path $skillsRoot | Out-Null
+
+if (Test-Path -LiteralPath (Join-Path $skillDir ".git")) {
+    git -C $skillDir pull --ff-only
+} elseif (Test-Path -LiteralPath $skillDir) {
+    throw "目标目录已存在但不是 Git 仓库：$skillDir"
+} else {
+    git clone $repo $skillDir
+}
+
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath (Join-Path $skillDir "SKILL.md") -PathType Leaf)) {
+    throw "安装失败：没有在 $skillDir 找到有效的 SKILL.md"
+}
+"安装成功：$skillDir"
 ```
 
-如果客户端采用跨 Agent 的 `.agents/skills` 目录，可在项目根目录安装：
+macOS/Linux 模板：
 
-```powershell
-git clone https://github.com/wang4639/loop-engineering-skill.git ".agents\skills\loop-engineering"
+```bash
+(
+  set -e
+  repo="https://github.com/wang4639/loop-engineering-skill.git"
+  printf "请输入客户端文档规定的 Skills 根目录: "
+  read -r skills_root
+  test -n "$skills_root"
+  skill_dir="$skills_root/loop-engineering"
+  mkdir -p "$skills_root"
+
+  if [ -d "$skill_dir/.git" ]; then
+    git -C "$skill_dir" pull --ff-only
+  elif [ -e "$skill_dir" ]; then
+    echo "目标目录已存在但不是 Git 仓库：$skill_dir" >&2
+    false
+  else
+    git clone "$repo" "$skill_dir"
+  fi
+
+  test -f "$skill_dir/SKILL.md"
+  echo "安装成功：$skill_dir"
+)
 ```
 
-不同客户端的自动发现目录可能不同，请以客户端文档为准。只要客户端能够读取完整目录、加载 `SKILL.md`，并允许 Agent 执行本地 PowerShell 命令，就可以使用本 Skill。对于尚不支持自动发现的 Agent，可在会话中直接提供 `SKILL.md` 的绝对路径，并要求它完整读取后按其中协议执行。
+如果客户端明确采用 `.agents/skills`，可直接复用上面的 Codex 安装命令。不同客户端的发现、重载和调用方式可能不同，请以客户端文档为准。对于尚不支持自动发现的 Agent，可在会话中直接提供 `SKILL.md` 的绝对路径，并要求它完整读取后按其中协议执行。
 
 ### Release 压缩包安装
 
-如果不希望保留 Git 历史，可以下载 [最新 Release](https://github.com/wang4639/loop-engineering-skill/releases/latest) 压缩包，将解压后的完整目录放到对应客户端的 Skills 根目录。例如 Codex 的个人级目录是：
+如果不希望保留 Git 历史，可以下载 [最新 Release](https://github.com/wang4639/loop-engineering-skill/releases/latest) 压缩包。解压后把目录重命名为 `loop-engineering`，再放到对应客户端的 Skills 根目录；最终必须让 `SKILL.md` 直接位于下面这个位置，不能多套一层压缩包目录。例如 Codex 的个人级目录是：
 
 ```text
-%USERPROFILE%\.codex\skills\loop-engineering
+%USERPROFILE%\.agents\skills\loop-engineering
 ```
 
 脚本运行需要 Windows PowerShell 5.1 或 PowerShell 7。macOS/Linux 用户应确保能够通过 `pwsh` 运行 PowerShell 7。
+
+### 安装故障排查
+
+- `destination path ... already exists`：不要再次执行裸 `git clone`。运行上面的可重复安装命令，它会对已有 Git 仓库执行 `git pull --ff-only`；若目录不是 Git 仓库，请先人工检查其中内容，避免误覆盖。
+- `git` 不是命令或 `command not found`：先安装 Git，并在新终端中确认 `git --version` 能运行。
+- `Could not resolve host`、连接超时或 TLS 错误：这是本机网络、代理、防火墙或 GitHub 可达性问题，不是目标目录问题。可运行 `git ls-remote https://github.com/wang4639/loop-engineering-skill.git HEAD` 单独测试仓库连通性。
+- 命令看似成功但 Agent 找不到 Skill：确认目标位置存在 `loop-engineering/SKILL.md`，并按对应客户端说明重启或刷新 Skills 列表。
+- Windows 的 `$env:USERPROFILE`、`Join-Path` 只适用于 PowerShell；CMD、Git Bash、WSL、macOS 和 Linux 请使用各自对应的命令块。
 
 ## 使用
 
